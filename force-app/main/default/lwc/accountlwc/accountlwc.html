@@ -1,0 +1,82 @@
+<template>
+    <lightning-card title="Manage Accounts">
+
+        <lightning-spinner if:true={isLoading}></lightning-spinner> 
+
+        <lightning-layout>
+            <lightning-layout-item padding="around-small" size="3">
+                <lightning-input data-search="condition" variant="label-hidden" type="text"></lightning-input>
+            </lightning-layout-item>
+            <lightning-layout-item padding="around-small" size="9">
+                <lightning-button variant="brand" onclick={search} label="Search" title="Search"></lightning-button>
+                <lightning-button variant="brand-outline" onclick={newAccount} class="slds-p-left_x-small" label="New" title="New"></lightning-button>
+            </lightning-layout-item>
+        </lightning-layout>
+        
+        <div>
+            <table class="slds-table">
+                <thead>
+                    <tr>
+                        <th>NUM#</th>
+                        <th>ACCOUNT NAME</th>
+                        <th>PHONE</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <template for:each={listAccount} for:item="item" for:index="index">
+                        <tr key={item.Id}>
+                            <td>{index}</td>
+                            <td>{item.Name}</td>
+                            <td>{item.Phone}</td>
+                            <td>
+                                <lightning-button-icon data-index={index} size="small" icon-name="utility:edit" onclick={clickEditIcon}  title="Edit"></lightning-button-icon>
+                                <lightning-button-icon data-index={index} size="small" icon-name="utility:delete" onclick={clickDelIcon} class="slds-m-left_xx-small" title="Delete"></lightning-button-icon>
+                            </td>
+                        </tr>
+                    </template>
+                </tbody>
+            </table>
+        </div>
+        
+        <!--Modal Edit-->
+        <template if:true={showEditModal}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                  <div class="slds-modal__header">
+                    <h1 class="slds-modal__title slds-hyphenate">Edit Account</h1>
+                  </div>
+                  <div class="slds-modal__content slds-p-around_medium">
+                    <lightning-input value={editObject.Name} data-edit="name" type="text" label="Name" ></lightning-input>
+                    <lightning-input value={editObject.Phone} data-edit="phone" type="text" label="Phone" ></lightning-input>
+                  </div>
+                  <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={handleCancel}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={handleSave}>Save</button>
+                  </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+        
+        <!--Modal Delete-->
+        <template if:true={showDelModal}>
+            <section role="dialog" tabindex="-1" aria-modal="true" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                  <div class="slds-modal__header">
+                    <h1 class="slds-modal__title slds-hyphenate">Delete Account</h1>
+                  </div>
+                  <div class="slds-modal__content slds-p-around_medium">
+                    Do you want to remove this record ?
+                  </div>
+                  <div class="slds-modal__footer">
+                    <button class="slds-button slds-button_neutral" onclick={handleCancel}>Cancel</button>
+                    <button class="slds-button slds-button_brand" onclick={handleDelete}>Delete</button>
+                  </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open" role="presentation"></div>
+        </template>
+        
+    </lightning-card>
+</template>
